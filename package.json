@@ -1,0 +1,28 @@
+{
+  "name": "onepiece-page",
+  "version": "1.0.0",
+  "description": "OnePiece Page - Modern JavaScript Application",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "babel src -d dist --presets=@babel/preset-env",
+    "dev": "babel src -d dist --presets=@babel/preset-env --watch",
+    "test": "jest",
+    "lint": "eslint src/"
+  },
+  "keywords": ["javascript", "es6", "onepiece"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/cli": "^7.22.0",
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "jest": "^29.5.0",
+    "eslint": "^8.40.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
