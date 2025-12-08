@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的网站首页</title>
+    <style>
+    body {
+        font-family: 'Arial', sans-serif;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    /* 导航栏 */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #d32f2f;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+
+    .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+    }
+
+    .navbar-logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .navbar-menu {
+        display: flex;
+        gap: 20px;  
+    }
+
+    .navbar-menu a {
+        text-decoration: none;
+        color: #fff;
+        transition: color 0.3s ease;
+    }
+
+    .navbar-menu a:hover {
+        color: #ffd700;
+    }
+
+    /* 英雄区域 */
+    .hero {
+        height: 1000px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(135deg, #1e88e5, #d32f2f);
+        color: white;
+        padding-top: 60px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        padding: 0 20px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        margin-bottom: 20px;
+        font-weight: 800px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero-description {
+        font-size: 18px;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        text-decoration: none;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        font-weight: bold;
+    }
+
+    .btn-primary {
+        background-color: #ffd700;
+        color: #333;
+    }
+
+    .btn-secondary {
+        border: 2px solid #ffd700;
+        color: #ffd700;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .services {
+        padding: 100px 20px;
+        background-color: #f3f4f6;
+    }
+
+    .services-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .services-title {
+        font-size: 36px;
+        margin-bottom: 50px;
+        color: #d32f2f;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .service-card {
+        background-color: white;
+        padding: 40px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .service-icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+        color: #d32f2f;
+    }
+
+    .service-subtitle {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #d32f2f;
+    }
+
+    .about {
+        padding: 100px 20px;
+        background-color: white;
+    }
+
+    .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 50px;
+    }
+
+    .about-text h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #d32f2f;
+    }
+
+    .about-description {
+        margin-bottom: 30px;
+    }
+
+    .about-list {
+        list-style: none;
+        margin-bottom: 30px;
+    }
+
+    .about-list li {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .about-list li::before {
+        content: '⚓';
+        color: #d32f2f;
+        margin-right: 10px;
+    }
+
+    .about-image {
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 船员介绍 */
+    .crew-members {
+        padding: 100px 20px;
+        background-color: #f3f4f6;
+    }
+
+    .crew-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .crew-title {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 50px;
+        color: #d32f2f;
+    }
+
+    .crew-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .crew-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .crew-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .crew-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .crew-info {
+        padding: 20px;
+    }
+
+    .crew-name {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #d32f2f;
+    }
+
+    .crew-role {
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+        /* 联系表单样式 */
+    .contact {
+        padding: 100px 20px;
+        background-color: #f3f4f6;
+    }
+
+    .contact-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .contact-title {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .form-input, .form-textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 5px;
+    }
+
+    .form-textarea {
+        resize: vertical;
+    }
+
+    .contact-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #D3302F;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .contact-btn:hover {
+        background-color: #FED407;
+    }
+
+    /* 底栏 */
+    .footer {
+        background-color: #d32f2f;
+        color: white;
+        padding: 50px 20px;
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .footer-section h3 {
+        margin-bottom: 20px;
+        font-size: 18px;
+        color: #ffd700;
+    }
+
+    .footer-links {
+        list-style: none;
+        display: flex;
+    }
+
+    .footer-links li {
+        margin-right: 20px;
+    }
+
+    .footer-links a {
+        color: #fff;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+        color: #ffd700;
+    }
+</style>
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">草帽海贼团</div>
+            <div class="navbar-menu">
+                <a href="index.html">首页</a>
+                <a href="#crew">船员</a>
+                <a href="#about">关于</a>
+                <a href="#contact">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">草帽海贼团</h1>
+        <p class="hero-description">
+            "我要成为海贼王！" - 蒙奇·D·路飞带领着最独特的海贼团，朝着最终之地拉夫德鲁进发！
+        </p>
+        <div class="hero-buttons">
+            <a href="#crew" class="btn btn-primary">认识船员</a>
+            <a href="#adventure" class="btn btn-secondary">查看冒险</a>
+        </div>
+    </div>
+</section>
+
+<!-- 船员介绍 -->
+<section id="crew" class="crew-members">
+    <h2 class="crew-title">船员介绍</h2>
+    <div class="crew-container" style="display: flex;">
+
+        <div class="crew-grid">
+            <div class="crew-card">
+                <a href="唐凯豪个人页面/html/index.html"><img src="img/首页2/lf.png" alt="路飞" class="crew-image"></a>
+                <div class="crew-info">
+                    <h3 class="crew-name">蒙奇·D·路飞</h3>
+                    <p class="crew-role">船长</p>
+                    <p>橡胶果实能力者，梦想是成为海贼王的热血船长。</p>
+                </div>
+            </div>
+            <div class="crew-card">
+                <img src="img/首页2/sl.png" alt="索隆" class="crew-image">
+                <div class="crew-info">
+                    <h3 class="crew-name">罗罗诺亚·索隆</h3>
+                    <p class="crew-role">剑士</p>
+                    <p>三刀流剑士，梦想是成为世界第一大剑豪。</p>
+                </div>
+            </div>
+            <div class="crew-card">
+                <a href="山治.html"><img src="img/首页2/sz.jpg" alt="山治" class="crew-image"></a>
+                <div class="crew-info">
+                    <h3 class="crew-name">山治</h3>
+                    <p class="crew-role">厨师长</p>
+                    <p>以腿法战斗的厨师，梦想是找到All Blue。</p>
+                </div>
+            </div>
+            <div class="crew-card">
+                <a href="./黄茂伦ui大作业/大作业.html"><img src="./黄茂伦ui大作业/图片/乌索普.jpg" alt="乌索普" class="crew-image"></a>
+                <div class="crew-info">
+                    <h3 class="crew-name">乌索普</h3>
+                    <p class="crew-role">狙击手</p>
+                    <p>牢底，你切记，逆境看路飞，绝境还得看我乌索普</p>
+                </div>
+            </div>
+            <div class="crew-card">
+                <a href="QB.HTML"><img src="img/gym乔巴/img/乔巴.jpg" alt="乔巴" class="crew-image"></a>
+                <div class="crew-info">
+                    <h3 class="crew-name">乔巴</h3>
+                    <p class="crew-role">吉祥物</p>
+                    <p>“我一定要成为拯救世界的万能药”</p>
+                </div>
+            </div>
+            <div class="crew-card">
+            <img src="img/gym乔巴/img/大奶娜美.jpg" alt="娜美" class="crew-image">
+                <div class="crew-info">
+                    <h3 class="crew-name">娜美</h3>
+                    <p class="crew-role">航海士</p>
+                    <p>头脑聪明又机灵，精通气象学和航海术，能用身体感知天气，完美指示航路，是个能精确画出航海图的天才航海士。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 冒险历程 -->
+<section id="adventure" class="services">
+    <div class="services-container">
+        <h2 class="services-title">冒险历程</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏴‍☠️</div>
+                <h3 class="service-subtitle">东海启程</h3>
+                <p>从东海出发，路飞开始了寻找伙伴的冒险之旅。</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌊</div>
+                <h3 class="service-subtitle">伟大航路</h3>
+                <p>穿越颠倒山，在伟大航路上遇见更多伙伴。</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚔️</div>
+                <h3 class="service-subtitle">新世界</h3>
+                <p>在新世界与四皇对抗，朝着海贼王的目标前进。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 关于部分 -->
+<section id="about" class="about">
+    <div class="about-container">
+        <div class="about-text">
+            <h2>关于草帽海贼团</h2>
+            <p class="about-description">
+                草帽海贼团是由蒙奇·D·路飞领导的海贼团。他们不同于其他海贼，秉持着自由和友情的信念，在大海上展开冒险。
+            </p>
+            <ul class="about-list">
+                <li>追求梦想的勇气</li>
+                <li>珍视伙伴的情谊</li>
+                <li>永不放弃的决心</li>
+            </ul>
+            <a href="#crew" class="btn btn-primary">了解更多</a>
+        </div>
+        <div class="about-image">
+            <img src="img/cmyh.jpg" alt="草帽海贼团">
+        </div>
+    </div>
+</section>
+
+<!-- 联系表单 -->
+<section id="contact" class="contact">
+    <div class="contact-container">
+        <h2 class="contact-title">联系我们</h2>
+        <form>
+            <div class="form-group">
+                <label for="name" class="form-label">姓名</label>
+                <input type="text" id="name" class="form-input" placeholder="请输入您的姓名" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="form-label">电子邮件</label>
+                <input type="email" id="email" class="form-input" placeholder="请输入您的电子邮件" required>
+            </div>
+            <div class="form-group">
+                <label for="message" class="form-label">留言</label>
+                <textarea id="message" class="form-textarea" rows="4" placeholder="请输入您的留言" required></textarea>
+            </div>
+            <button type="submit" class="contact-btn">发送消息</button>
+        </form>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>草帽海贼团</h3>
+            <p>© 2024 版权所有。海贼王版权归尾田栄一郎所有。</p>
+        </div>
+        <div class="footer-section">
+            <h3>导航</h3>
+            <ul class="footer-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#crew">船员</a></li>
+                <li><a href="#adventure">冒险</a></li>
+                <li><a href="#about">关于</a></li>
+            </ul>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

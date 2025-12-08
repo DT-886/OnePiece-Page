@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录注册页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            backdrop-filter: blur(4px);
+        }
+
+        .avatar-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #e1e1e1;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #666;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .form-container {
+            text-align: center;
+        }
+
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            background: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #1890ff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input:focus {
+            border-color: #1890ff;
+            box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+        }
+
+        .button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #1890ff, #40a9ff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .button:hover {
+            background: linear-gradient(45deg, #40a9ff, #69c0ff);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(24, 144, 255, 0.3);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: #1890ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .form-footer a:hover {
+            color: #40a9ff;
+        }
+
+        .form {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="avatar-container">
+            <div class="avatar">
+                <img src="img/山治/sz_logo.png" alt="" style="object-fit: cover; width: 100%; height: 100%;">
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="switchForm('login')">登录</button>
+                <button class="tab-button" onclick="switchForm('register')">注册</button>
+            </div>
+            
+            <form class="form active" id="login-form">
+                <div class="form-group">
+                    <input type="text" placeholder="用户名" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="密码" required>
+                </div>
+                <button type="submit" class="button" onclick="redirectToHome()">登录</button>
+                <div class="form-footer">
+                    <a href="#">忘记密码？</a>
+                </div>
+            </form>
+
+            <form class="form" id="register-form">
+                <div class="form-group">
+                    <input type="text" placeholder="用户名" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="邮箱" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="密码" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="确认密码" required>
+                </div>
+                <button type="submit" class="button">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchForm(formType) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const buttons = document.getElementsByClassName('tab-button');
+
+            if (formType === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                buttons[0].classList.add('active');
+                buttons[1].classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                buttons[0].classList.remove('active');
+                buttons[1].classList.add('active');
+            }
+        }
+
+        function redirectToHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
